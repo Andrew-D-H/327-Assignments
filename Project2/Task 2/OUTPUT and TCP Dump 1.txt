@@ -1,0 +1,37 @@
+receiver2  | [tcpdump] tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+
+receiver1  | [tcpdump] tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+receiver2  | Received: Hello from sender1 from ('172.20.0.4', 40569)
+
+
+
+
+receiver1  | Received: Hello from sender1 from ('172.20.0.4', 40569)
+receiver2  | [tcpdump] 19:24:49.474932 IP (tos 0x0, ttl 2, id 8877, offset 0, flags [DF], proto UDP (17), length 46)
+receiver2  | [tcpdump] 172.20.0.4.40569 > 224.1.1.1.5007: [bad udp cksum 0x8d46 -> 0x6a4c!] UDP, length 18
+receiver1  | [tcpdump] 19:24:49.474894 IP (tos 0x0, ttl 2, id 8877, offset 0, flags [DF], proto UDP (17), length 46)
+
+
+receiver2  | Received: Hello from sender2 from ('172.20.0.5', 58365)
+
+receiver1  | [tcpdump] 172.20.0.4.40569 > 224.1.1.1.5007: [bad udp cksum 0x8d46 -> 0x6a4c!] UDP, length 18
+receiver1  | Received: Hello from sender2 from ('172.20.0.5', 58365)
+receiver2  | [tcpdump] 19:24:49.553195 IP (tos 0x0, ttl 2, id 15585, offset 0, flags [DF], proto UDP (17), length 46)
+receiver1  | [tcpdump] 19:24:49.553162 IP (tos 0x0, ttl 2, id 15585, offset 0, flags [DF], proto UDP (17), length 46)
+receiver2  | [tcpdump] 172.20.0.5.58365 > 224.1.1.1.5007: [bad udp cksum 0x8d47 -> 0x24c6!] UDP, length 18
+receiver1  | [tcpdump] 172.20.0.5.58365 > 224.1.1.1.5007: [bad udp cksum 0x8d47 -> 0x24c6!] UDP, length 18
+receiver2  | Leaving multicast group
+receiver1  | Leaving multicast group
+receiver2  | [tcpdump]
+receiver1  | [tcpdump]
+receiver2  | [tcpdump] 2 packets captured
+
+
+
+
+receiver1  | [tcpdump] 2 packets captured
+receiver2  | [tcpdump] 3 packets received by filter
+receiver1  | [tcpdump] 3 packets received by filter
+receiver2  | [tcpdump] 0 packets dropped by kernel
+receiver1  | [tcpdump] 0 packets dropped by kernel

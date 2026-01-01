@@ -1,0 +1,44 @@
+services:
+  server1:
+    build: .
+    container_name: server1
+    hostname: server1
+    command: python server.py
+    ports:
+      - "5001:5000"
+    networks:
+      - mynet
+
+  server2:
+    build: .
+    container_name: server2
+    hostname: server2
+    command: python server.py
+    ports:
+      - "5002:5000"
+    networks:
+      - mynet
+
+  server3:
+    build: .
+    container_name: server3
+    hostname: server3
+    command: python server.py
+    ports:
+      - "5003:5000"
+    networks:
+      - mynet
+
+  client:
+    build: .
+    container_name: client
+    command: sleep infinity
+    networks:
+      - mynet
+    depends_on:
+      - server1
+      - server2
+      - server3
+
+networks:
+  mynet:

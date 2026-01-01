@@ -1,0 +1,43 @@
+CECS 327 PROJECT 3
+
+NOTE: ALL COMMANDS ASSUMED TO BE RUNNING ON WINDOWS 11 POWERSHELL 
+
+1. Navigate to p2p-system directory
+2.Run the following commands:
+
+docker build -t bootstrap-node -f bootstrap.Dockerfile .
+docker run -d --name bootstrap -p 5000:5000 bootstrap-node
+
+1..10 | ForEach-Object {
+    $port = 5000 + $_
+    docker run -d --name "node$_" -p $port`:5000 `
+      -e BOOTSTRAP_URL="http://host.docker.internal:5000" `
+      -e NODE_URL="http://localhost:$port" `
+      p2p-node
+}
+
+$nodeCount = 10
+$messageCount = 10
+
+# Build node info
+$nodes = 1..$nodeCount | ForEach-Object { @{ Name = "node$_"; Port = 5000 + $_ } }
+
+for ($i = 1; $i -le $messageCount; $i++) {
+    do {
+        $senderIndex = Get-Random -Maximum $nodeCount
+        $receiverIndex = Get-Random -Maximum $nodeCount
+    } while ($receiverIndex -eq $senderIndex)
+
+    $sender = $nodes[$senderIndex]
+    $receiver = $nodes[$receiverIndex]
+
+    Write-Host "Sending message from $($sender.Name) (port $($sender.Port)) to $($receiver.Name) (port $($receiver.Port))"
+
+    try {
+        Invoke-RestMethod -Uri "http://localhost:$($receiver.Port)/message" -Method POST `
+            -Body (@{ sender = $sender.Name; msg = "hello there!" } | ConvertTo-Json) `
+            -ContentType "application/json"
+    } catch {
+        Write-Warning "Failed to send message to $($receiver.Name): $($_.Exception.Message)"
+    }
+}

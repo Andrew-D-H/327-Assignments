@@ -1,0 +1,25 @@
+CECS 327 PROJECT 1
+
+NOTE: ALL COMMANDS ASSUMED TO BE RUNNING ON WINDOWS 11 POWERSHELL 
+
+Running First Custom Docker Image:
+1. In the folder where you extracted the zip file run the following commands:
+	a. docker build -t my-python.app .
+	b. docker run my-python-app
+
+Task 1: Deploy a Web Server and Modifying default page
+1. Run the following commands in the base folder:
+	a. docker pull nginx:latest
+	b. docker run -d -p 8080:80 --name my-nginx nginx:latest
+2. Visit http://localhost:8080 in your browser to see the default Nginx welcome page
+3. Exit out of the running container
+4. Navigate to folder Task1
+5. Run the following command in the folder:
+	a. docker run -d -p 8080:80 -v ${PWD}\index.html:/usr/share/nginx/html/index.html nginx:latest
+6. Visit http://localhost:8080 to see your changed page (might be forced to refresh with Cntrl + shift + r)
+
+Task 2: Multi-COntainer Setup (Server + Clients)
+1. Navigate to the folder Task2
+2. Run the following command:
+	a. docker-compose up --build  
+

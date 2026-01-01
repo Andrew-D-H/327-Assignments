@@ -1,0 +1,21 @@
+CECS 327 PROJECT 1
+
+NOTE: ALL COMMANDS ASSUMED TO BE RUNNING ON WINDOWS 11 POWERSHELL 
+
+
+
+Task 1: Anycast with Docker  (TCP)
+1. Navigate to the task 1 folder
+2. Open Windows powershell
+3. Run the Following commands:
+	a. docker-compose up -d --build
+	b. docker exec -it server1 bash -c "apt-get update && apt-get install -y tcpdump"
+	c. docker exec -it server1 tcpdump -i eth0 tcp port 5000 -n  
+4. While keeping the previous powershell open, open another instance of powershell within the folder
+5. Run the command: docker compose exec client python client.py until server1 is connected to and then observe the logs in the previous powershell instance
+
+Task 2: Multicast with UDP
+1. Navigate to the task 1 folder
+2. Open Windows powershell
+3. Run the Following commands:
+	a. docker-compose up -d --build

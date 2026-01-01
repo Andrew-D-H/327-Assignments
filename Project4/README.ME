@@ -1,0 +1,18 @@
+CECS 327 PROJECT 4
+
+NOTE: ALL COMMANDS ASSUMED TO BE RUNNING ON WINDOWS 11 CMD.EXE
+
+1. Navigate to p2p-system directory
+2.Run the following commands:
+
+docker build -t p2p-node .
+docker run -d -p 5001:5000 -v "%cd%\storage:/app/storage" --name node1 p2p-node
+
+3. To test file upload/download:
+	a. create a file called test.txt and type whatever you want into it and place it into the directory
+	b. Run the command: curl -v -F "file=@test.txt" http://localhost:5001/upload
+	c. To test download run the command: curl.exe -v http://localhost:5001/download/test.txt -o download.txt
+	
+4. To test the hash/key pairing
+	a. Run the command: echo {"key":"color","value":"blue"} | curl -v -X POST -H "Content-Type: application/json" --data-binary @- http://localhost:5001/kv
+	b. Run the command: curl http://localhost:5001/kv/color

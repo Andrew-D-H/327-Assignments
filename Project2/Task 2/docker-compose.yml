@@ -1,0 +1,43 @@
+version: '3'
+services:
+  receiver1:
+    build: .
+    container_name: receiver1
+    hostname: receiver1
+    command: python multicast_receiver.py --duration 20
+    networks:
+      - mcastnet
+
+  receiver2:
+    build: .
+    container_name: receiver2
+    hostname: receiver2
+    command: python multicast_receiver.py --duration 20
+    networks:
+      - mcastnet
+
+  sender1:
+    build: .
+    container_name: sender1
+    hostname: sender1
+    command: python multicast_sender.py --type text
+    networks:
+      - mcastnet
+    depends_on:
+      - receiver1
+      - receiver2
+
+  sender2:
+    build: .
+    container_name: sender2
+    hostname: sender2
+    command: python multicast_sender.py --type text
+    networks:
+      - mcastnet
+    depends_on:
+      - receiver1
+      - receiver2
+
+networks:
+  mcastnet:
+    driver: bridge

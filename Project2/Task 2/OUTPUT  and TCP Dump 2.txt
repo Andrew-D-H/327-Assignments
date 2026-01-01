@@ -1,0 +1,57 @@
+sender1  | Sent text: Hello from sender1
+sender2  | Sent text: Hello from sender2
+sender1 exited with code 0
+sender2 exited with code 0
+receiver1  | Started tcpdump...
+receiver2  | Started tcpdump...
+
+
+receiver2  | Joined multicast group
+receiver1  | Joined multicast group
+
+
+
+
+receiver1  | [tcpdump] tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+receiver2  | [tcpdump] tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+receiver2  | Received: Hello from sender1 from ('172.20.0.4', 43851)
+receiver1  | Received: Hello from sender1 from ('172.20.0.4', 43851)
+
+receiver2  | [tcpdump] 19:20:57.966357 IP (tos 0x0, ttl 2, id 6937, offset 0, flags [DF], proto UDP (17), length 46)
+receiver1  | [tcpdump] 19:20:57.966314 IP (tos 0x0, ttl 2, id 6937, offset 0, flags [DF], proto UDP (17), length 46)
+
+
+receiver1  | [tcpdump] 172.20.0.4.43851 > 224.1.1.1.5007: [bad udp cksum 0x8d46 -> 0x5d7a!] UDP, length 18
+receiver2  | [tcpdump] 172.20.0.4.43851 > 224.1.1.1.5007: [bad udp cksum 0x8d46 -> 0x5d7a!] UDP, length 18
+
+
+receiver1  | Received: Hello from sender2 from ('172.20.0.5', 36253)
+receiver2  | Received: Hello from sender2 from ('172.20.0.5', 36253)
+
+receiver2  | [tcpdump] 19:20:58.039145 IP (tos 0x0, ttl 2, id 40044, offset 0, flags [DF], proto UDP (17), length 46)
+receiver1  | [tcpdump] 19:20:58.039073 IP (tos 0x0, ttl 2, id 40044, offset 0, flags [DF], proto UDP (17), length 46)
+
+
+receiver2  | [tcpdump] 172.20.0.5.36253 > 224.1.1.1.5007: [bad udp cksum 0x8d47 -> 0x7b26!] UDP, length 18
+receiver1  | [tcpdump] 172.20.0.5.36253 > 224.1.1.1.5007: [bad udp cksum 0x8d47 -> 0x7b26!] UDP, length 18
+receiver2  | Leaving multicast group
+receiver1  | Leaving multicast group
+receiver1  | [tcpdump]
+receiver2  | [tcpdump]
+receiver2  | [tcpdump] 2 packets captured
+receiver1  | [tcpdump] 2 packets captured
+
+
+receiver2  | [tcpdump] 2 packets received by filter
+
+receiver1  | [tcpdump] 2 packets received by filter
+
+
+
+
+receiver2  | [tcpdump] 0 packets dropped by kernel
+receiver1  | [tcpdump] 0 packets dropped by kernel
+
+
+receiver2 exited with code 0
+receiver1 exited with code 0

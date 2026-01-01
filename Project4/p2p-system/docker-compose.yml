@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  node1:
+    build: .
+    container_name: node1
+    environment:
+      - NODE_URL=http://node1:5000
+      - BOOTSTRAP_URL=http://node1:5000
+      - PEER_UPDATE_INTERVAL=5
+      - LOG_LEVEL=INFO
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./storage/node1:/app/storage
+
+  node2:
+    build: .
+    container_name: node2
+    environment:
+      - NODE_URL=http://node2:5000
+      - BOOTSTRAP_URL=http://node1:5000
+      - PEER_UPDATE_INTERVAL=5
+      - LOG_LEVEL=INFO
+    ports:
+      - "5002:5000"
+    volumes:
+      - ./storage/node2:/app/storage
+
+  node3:
+    build: .
+    container_name: node3
+    environment:
+      - NODE_URL=http://node3:5000
+      - BOOTSTRAP_URL=http://node1:5000
+      - PEER_UPDATE_INTERVAL=5
+      - LOG_LEVEL=INFO
+    ports:
+      - "5003:5000"
+    volumes:
+      - ./storage/node3:/app/storage

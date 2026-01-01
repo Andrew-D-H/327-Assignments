@@ -1,0 +1,3 @@
+docker exec -it server1 tcpdump -i eth0 udp port 5000 -n
+
+not calling tcp

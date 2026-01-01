@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tcp_server
+    image: python:3.9-slim
+    ports:
+      - "12345:12345"
+    networks:
+      - tcpnet
+
+  client1:
+    image: python:3.9-slim
+    container_name: tcp_client1
+    networks:
+      - tcpnet
+    command: python -c "import socket; s=socket.socket(); s.connect(('server',12345)); s.send(b'Hello from client1'); s.close()"
+    depends_on:
+      - server
+
+  client2:
+    image: python:3.9-slim
+    container_name: tcp_client2
+    networks:
+      - tcpnet
+    command: python -c "import socket; s=socket.socket(); s.connect(('server',12345)); s.send(b'Hello from client2'); s.close()"
+    depends_on:
+      - server
+
+  client3:
+    image: python:3.9-slim
+    container_name: tcp_client3
+    networks:
+      - tcpnet
+    command: python -c "import socket; s=socket.socket(); s.connect(('server',12345)); s.send(b'Hello from client3'); s.close()"
+    depends_on:
+      - server
+
+  client4:
+    image: python:3.9-slim
+    container_name: tcp_client4
+    networks:
+      - tcpnet
+    command: python -c "import socket; s=socket.socket(); s.connect(('server',12345)); s.send(b'Hello from client4'); s.close()"
+    depends_on:
+      - server
+
+  client5:
+    image: python:3.9-slim
+    container_name: tcp_client5
+    networks:
+      - tcpnet
+    command: python -c "import socket; s=socket.socket(); s.connect(('server',12345)); s.send(b'Hello from client5'); s.close()"
+    depends_on:
+      - server
+
+networks:
+  tcpnet:
+    driver: bridge

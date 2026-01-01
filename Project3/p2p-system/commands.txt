@@ -1,0 +1,12 @@
+docker build -t p2p-node .
+docker run -d -p 5001:5000 -v "%cd%\storage:/app/storage" --name node1 p2p-node
+
+docker-compose up --build -d
+
+curl -v -F "file=@test.txt" http://localhost:5001/upload
+
+curl.exe -v http://localhost:5001/download/test.txt -o download.txt
+
+echo {"key":"color","value":"blue"} | curl -v -X POST -H "Content-Type: application/json" --data-binary @- http://localhost:5001/kv
+
+	
